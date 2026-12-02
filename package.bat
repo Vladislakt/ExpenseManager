@@ -1,0 +1,1 @@
+jpackage --type app-image --name ExpenseManager --input target --main-jar ExpenseManager.jar --main-class com.example.app.Launcher --icon icon.ico --dest output
