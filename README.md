@@ -1,5 +1,9 @@
 # ExpenseManager
 
+## Автор
+
+**Владислав** · [@Vladislakt](https://github.com/Vladislakt) · [vlad1.999vlad@mail.ru](mailto:vlad1.999vlad@mail.ru)
+
 Десктопное приложение для учёта личных доходов и расходов на JavaFX.
 
 ![Java](https://img.shields.io/badge/Java-21-orange)
