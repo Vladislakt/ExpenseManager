@@ -1,0 +1,29 @@
+.root {
+    -fx-base: #ffffff;
+    -fx-background: #f5f6f8;
+    -fx-control-inner-background: #ffffff;
+    -fx-control-inner-background-alt: #fafbfc;
+    -fx-text-base-color: #1f2933;
+    -fx-text-background-color: #1f2933;
+    -fx-text-inner-color: #1f2933;
+    -fx-accent: #2b6cb0;
+    -fx-default-button: #2b6cb0;
+    -fx-focus-color: #2b6cb0;
+    -fx-faint-focus-color: rgba(43, 108, 176, 0.18);
+    -fx-outer-border: #e0e4ea;
+    -fx-inner-border: #e0e4ea;
+    -fx-body-color: #ffffff;
+
+    -color-bg: #f5f6f8;
+    -color-surface: #ffffff;
+    -color-surface-alt: #fafbfc;
+    -color-hover: #eef2f7;
+    -color-text: #1f2933;
+    -color-text-muted: #667085;
+    -color-border: #e0e4ea;
+    -color-accent: #2b6cb0;
+    -color-accent-hover: #245a96;
+    -color-accent-text: #ffffff;
+    -color-income: #2f855a;
+    -color-expense: #c53030;
+}

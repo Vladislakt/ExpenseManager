@@ -1,0 +1,36 @@
+/* ============================================================
+   ТЁМНАЯ ТЕМА
+   Переопределяем looked-up colors Modena + свои -color-*.
+   ============================================================ */
+
+.root {
+    /* --- Modena looked-up colors --- */
+    -fx-base: #2a2d33;
+    -fx-background: #1a1c20;
+    -fx-control-inner-background: #2a2d33;
+    -fx-control-inner-background-alt: #2f3238;
+    -fx-text-base-color: #e6e8eb;
+    -fx-text-background-color: #e6e8eb;
+    -fx-text-inner-color: #e6e8eb;
+    -fx-accent: #4a9eff;
+    -fx-default-button: #4a9eff;
+    -fx-focus-color: #4a9eff;
+    -fx-faint-focus-color: rgba(74, 158, 255, 0.20);
+    -fx-outer-border: #3a3e45;
+    -fx-inner-border: #3a3e45;
+    -fx-body-color: #2a2d33;
+
+    /* --- Наши переменные --- */
+    -color-bg: #1a1c20;
+    -color-surface: #2a2d33;
+    -color-surface-alt: #2f3238;
+    -color-hover: #353941;
+    -color-text: #e6e8eb;
+    -color-text-muted: #9aa3ad;
+    -color-border: #3a3e45;
+    -color-accent: #4a9eff;
+    -color-accent-hover: #6bb1ff;
+    -color-accent-text: #0d1117;
+    -color-income: #68d391;
+    -color-expense: #fc8181;
+}

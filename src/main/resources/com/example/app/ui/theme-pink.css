@@ -1,0 +1,30 @@
+/* Оттенки розового */
+.root {
+    -fx-base: #fbeaf1;
+    -fx-background: #f7d9e4;
+    -fx-control-inner-background: #fdf4f8;
+    -fx-control-inner-background-alt: #fbeaf1;
+    -fx-text-base-color: #4a1d2e;
+    -fx-text-background-color: #4a1d2e;
+    -fx-text-inner-color: #4a1d2e;
+    -fx-accent: #c85a87;
+    -fx-default-button: #c85a87;
+    -fx-focus-color: #c85a87;
+    -fx-faint-focus-color: rgba(200, 90, 135, 0.18);
+    -fx-outer-border: #eab8ce;
+    -fx-inner-border: #eab8ce;
+    -fx-body-color: #fdf4f8;
+
+    -color-bg: #f7d9e4;
+    -color-surface: #fdf4f8;
+    -color-surface-alt: #fbeaf1;
+    -color-hover: #f4c8da;
+    -color-text: #4a1d2e;
+    -color-text-muted: #8a5568;
+    -color-border: #eab8ce;
+    -color-accent: #c85a87;
+    -color-accent-hover: #a84670;
+    -color-accent-text: #ffffff;
+    -color-income: #3d8a68;
+    -color-expense: #b03050;
+}

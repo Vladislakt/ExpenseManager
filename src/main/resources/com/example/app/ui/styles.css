@@ -1,0 +1,573 @@
+/* ============================================================
+   БАЗА: общие правила для всех тем.
+   Цвета — только через переменные (-color-*, -fx-*).
+   ============================================================ */
+
+/* ---------- Корень ---------- */
+
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: -color-bg;
+}
+
+/* ---------- Общие контейнеры ---------- */
+
+.root-pane {
+    -fx-background-color: -color-bg;
+}
+
+.content-area {
+    -fx-background-color: -color-bg;
+}
+
+/* ---------- Сайдбар ---------- */
+
+.sidebar {
+    -fx-background-color: -color-surface;
+    -fx-border-color: transparent -color-border transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+.section-title {
+    -fx-font-size: 1.1em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-text;
+    -fx-padding: 4 0 4 0;
+}
+
+.info-key {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-size: 0.95em;
+}
+
+.info-value {
+    -fx-text-fill: -color-text;
+    -fx-font-weight: bold;
+    -fx-font-size: 0.95em;
+}
+
+.info-income  { -fx-text-fill: -color-income; }
+.info-expense { -fx-text-fill: -color-expense; }
+.info-profit  { -fx-text-fill: -color-accent; }
+
+/* ---------- Заголовки ---------- */
+
+.title {
+    -fx-font-size: 1.7em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-text;
+}
+
+.placeholder {
+    -fx-font-size: 1em;
+    -fx-text-fill: -color-text-muted;
+}
+
+/* ---------- Кнопки ---------- */
+
+.button {
+    -fx-font-size: 1em;
+    -fx-padding: 0.55em 1.1em;
+    -fx-background-color: -color-surface;
+    -fx-text-fill: -color-text;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -color-hover;
+}
+
+.button:pressed {
+    -fx-background-color: -color-border;
+}
+
+.button:focused {
+    -fx-border-color: -color-accent;
+}
+
+.button.accent,
+.button.primary {
+    -fx-background-color: -color-accent;
+    -fx-text-fill: -color-accent-text;
+    -fx-border-color: transparent;
+}
+
+.button.accent:hover,
+.button.primary:hover {
+    -fx-background-color: -color-accent-hover;
+}
+
+.button.danger {
+    -fx-background-color: -color-expense;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: transparent;
+}
+
+.button.danger:hover {
+    -fx-background-color: derive(-color-expense, -12%);
+}
+
+.nav-btn {
+    -fx-min-width: 40px;
+    -fx-font-size: 1em;
+}
+
+/* ---------- Метки ---------- */
+
+.label {
+    -fx-text-fill: -color-text;
+}
+
+/* ---------- Поля ввода ---------- */
+
+.text-field,
+.text-area,
+.password-field {
+    -fx-background-color: -color-surface;
+    -fx-text-fill: -color-text;
+    -fx-prompt-text-fill: -color-text-muted;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 0.45em 0.7em;
+}
+
+.text-field:focused,
+.text-area:focused,
+.password-field:focused {
+    -fx-border-color: -color-accent;
+}
+
+.text-area .content {
+    -fx-background-color: -color-surface;
+}
+
+/* ---------- ComboBox ---------- */
+
+.combo-box {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: -color-text;
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow {
+    -fx-background-color: -color-text-muted;
+}
+
+.combo-box:focused {
+    -fx-border-color: -color-accent;
+}
+
+/* ---------- DatePicker ---------- */
+
+.date-picker {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.date-picker .arrow-button .arrow {
+    -fx-background-color: -color-text-muted;
+}
+
+/* ---------- RadioButton / CheckBox ---------- */
+
+.radio-button,
+.check-box {
+    -fx-text-fill: -color-text;
+}
+
+.radio-button .radio,
+.check-box .box {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1.5;
+}
+
+.radio-button:selected .radio,
+.check-box:selected .box {
+    -fx-border-color: -color-accent;
+}
+
+.radio-button:selected .dot,
+.check-box:selected .mark {
+    -fx-background-color: -color-accent;
+}
+
+/* ---------- TableView ---------- */
+
+.table-view {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -color-bg;
+    -fx-background-radius: 6 6 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -color-border transparent;
+    -fx-size: 36px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: -color-surface;
+    -fx-border-color: transparent transparent -color-border transparent;
+    -fx-table-cell-border-color: transparent;
+    -fx-cell-size: 32px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -color-surface-alt;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: -color-hover;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -color-accent;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: -color-accent-text;
+}
+
+.table-cell {
+    -fx-text-fill: -color-text;      /* для Labeled-элементов */
+    -fx-fill: -color-text;           /* ★ для Text-узлов внутри ячейки */
+    -fx-padding: 0 10;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* ★ Все Text-узлы внутри ячейки — цвет темы */
+.table-cell .text {
+    -fx-fill: -color-text;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -color-accent;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: -color-accent-text;
+}
+
+/* ---------- ScrollBar ---------- */
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -color-border;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: -color-text-muted;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+/* ---------- ScrollPane (прозрачный для вложенных) ---------- */
+
+.sidebar-scroll,
+.content-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-padding: 0;
+}
+
+.sidebar-scroll > .viewport,
+.content-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Tooltip ---------- */
+
+.tooltip {
+    -fx-background-color: -color-surface;
+    -fx-text-fill: -color-text;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 4 8;
+}
+
+/* ---------- Separator ---------- */
+
+.separator .line {
+    -fx-border-color: -color-border;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ---------- Календарь ---------- */
+
+.calendar-view {
+    -fx-background-color: -color-bg;
+}
+
+.year-label {
+    -fx-font-size: 1.8em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-accent;
+}
+
+.month-title {
+    -fx-font-size: 1.3em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-text;
+}
+
+.dow-header {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-padding: 2 4;
+}
+
+/* --- Ячейка дня --- */
+
+.day-cell {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 3 5 3 5;
+    -fx-cursor: hand;
+}
+
+.day-cell:hover {
+    -fx-background-color: -color-hover;
+    -fx-border-color: -color-accent;
+}
+
+/* --- Модификаторы --- */
+
+.day-outside {
+    -fx-opacity: 0.55;
+}
+
+.day-outside:hover {
+    -fx-opacity: 0.85;
+    -fx-background-color: -color-hover;
+    -fx-border-color: -color-accent;
+}
+
+.day-today {
+    -fx-border-color: -color-accent;
+    -fx-border-width: 2;
+}
+
+.day-selected {
+    -fx-background-color: -color-accent;
+    -fx-border-color: -color-accent-hover;
+    -fx-border-width: 2;
+}
+
+/* --- Текст внутри ячейки --- */
+
+.day-number {
+    -fx-font-weight: bold;
+    -fx-font-size: 0.85em;
+    -fx-text-fill: -color-text;
+}
+
+.day-income {
+    -fx-text-fill: -color-income;
+    -fx-font-size: 0.7em;
+}
+
+.day-expense {
+    -fx-text-fill: -color-expense;
+    -fx-font-size: 0.7em;
+}
+
+/* --- Контраст текста при hover / selected --- */
+
+.day-cell:hover .day-number,
+.day-cell:hover .day-income,
+.day-cell:hover .day-expense {
+    -fx-text-fill: -color-text;
+}
+.day-cell:hover .day-income  { -fx-text-fill: -color-income;  }
+.day-cell:hover .day-expense { -fx-text-fill: -color-expense; }
+
+.day-selected .day-number,
+.day-selected .day-income,
+.day-selected .day-expense {
+    -fx-text-fill: -color-accent-text;
+}
+
+.day-selected:hover .day-number,
+.day-selected:hover .day-income,
+.day-selected:hover .day-expense {
+    -fx-text-fill: -color-accent-text;
+}
+
+/* ---------- Панель выбранного дня ---------- */
+
+.selected-day-panel {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 10;
+}
+
+.day-column-wrapper {
+    -fx-padding: 8;
+    -fx-background-color: -color-bg;
+    -fx-background-radius: 6;
+    -fx-spacing: 6;
+}
+
+.day-column {
+    -fx-padding: 2;
+    -fx-background-color: transparent;
+}
+
+.day-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.day-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.record-item {
+    -fx-min-height: 26;
+    -fx-pref-height: 26;
+    -fx-max-height: 26;
+    -fx-padding: 2 8;
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-font-size: 0.85em;
+    -fx-text-fill: -color-text;
+}
+
+.record-item:hover {
+    -fx-background-color: -color-hover;
+}
+
+.record-item.income  { -fx-border-color: -color-income; }
+.record-item.expense { -fx-border-color: -color-expense; }
+
+/* ---------- Список (вид) ---------- */
+
+.list-view {
+    -fx-background-color: -color-bg;
+}
+
+/* ---------- Диалоги ---------- */
+
+.dialog-pane {
+    -fx-background-color: -color-surface;
+}
+
+.dialog-pane > .content.label,
+.dialog-pane .label {
+    -fx-text-fill: -color-text;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: -color-bg;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: -color-text;
+    -fx-font-size: 1.1em;
+}
+
+.dialog-pane .button-bar .button {
+    -fx-background-color: -color-surface;
+    -fx-text-fill: -color-text;
+    -fx-border-color: -color-border;
+}
+
+.dialog-pane .button-bar .button:hover {
+    -fx-background-color: -color-hover;
+}
+
+.dialog-pane .button-bar .button:default {
+    -fx-background-color: -color-accent;
+    -fx-text-fill: -color-accent-text;
+    -fx-border-color: transparent;
+}
+
+/* ---------- Сообщения ---------- */
+
+.message-error { -fx-text-fill: -color-expense; }
+.message-ok    { -fx-text-fill: -color-income;  }
+
+/* ---------- Главный экран (крупнее) ---------- */
+
+.main-screen .title {
+    -fx-font-size: 2.4em;
+}
+.main-screen .button {
+    -fx-font-size: 1.4em;
+    -fx-padding: 0.7em 1.4em;
+}
+
+/* ---------- Выделение текущего вида в диалоге ---------- */
+
+.selected-display {
+    -fx-background-color: -color-accent;
+    -fx-text-fill: -color-accent-text;
+    -fx-border-color: transparent;
+}

@@ -1,0 +1,67 @@
+/* ============================================================
+   ТЕМА «ГРАДИЕНТ»
+   Важно: -color-* — только цвета (Color / rgba).
+   Градиент применяется НАПРЯМУЮ к контейнерам, не через looked-up.
+   ============================================================ */
+
+.root {
+    /* --- Modena looked-up colors --- */
+    -fx-base: #2a2d3a;
+    -fx-background: #1a1b26;
+    -fx-control-inner-background: #2a2d3a;
+    -fx-control-inner-background-alt: #303345;
+    -fx-text-base-color: #eef0f7;
+    -fx-text-background-color: #eef0f7;
+    -fx-text-inner-color: #eef0f7;
+    -fx-accent: #7c8cff;
+    -fx-default-button: #7c8cff;
+    -fx-focus-color: #7c8cff;
+    -fx-faint-focus-color: rgba(124, 140, 255, 0.20);
+    -fx-outer-border: #3a3e52;
+    -fx-inner-border: #3a3e52;
+    -fx-body-color: #2a2d3a;
+
+    /* --- Наши переменные (только цвета!) --- */
+    -color-bg: #1a1b26;
+    -color-surface: rgba(42, 45, 58, 0.88);
+    -color-surface-alt: rgba(48, 51, 69, 0.88);
+    -color-hover: rgba(58, 62, 82, 0.95);
+    -color-text: #eef0f7;
+    -color-text-muted: #9aa3c0;
+    -color-border: #3a3e52;
+    -color-accent: #7c8cff;
+    -color-accent-hover: #98a6ff;
+    -color-accent-text: #ffffff;
+    -color-income: #6ee7b7;
+    -color-expense: #ff8a8a;
+}
+
+/* ============================================================
+   Градиент — НАПРЯМУЮ на контейнеры.
+   Переопределяем правила из styles.css, где был -fx-background-color: -color-bg.
+   ============================================================ */
+
+.root-pane,
+.calendar-view,
+.content-area {
+    -fx-background-color: linear-gradient(to bottom right, #1a1b26, #2a1b3d, #3d1b3a);
+}
+
+/* Сайдбар — полупрозрачный поверх градиента */
+.sidebar {
+    -fx-background-color: rgba(26, 27, 38, 0.78);
+    -fx-border-color: transparent rgba(124, 140, 255, 0.25) transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+/* Свечение заголовков */
+.title,
+.section-title,
+.month-title {
+    -fx-effect: dropshadow(gaussian, rgba(124, 140, 255, 0.45), 8, 0, 0, 0);
+}
+
+/* Ячейки «вне месяца» — тоже полупрозрачные */
+.day-outside {
+    -fx-background-color: rgba(26, 27, 38, 0.55);
+}

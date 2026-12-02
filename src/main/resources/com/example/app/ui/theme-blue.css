@@ -1,0 +1,35 @@
+/* ============================================================
+   ТЕМА «ОТТЕНКИ ГОЛУБОГО» (насыщенная)
+   ============================================================ */
+
+.root {
+    /* --- Modena looked-up colors --- */
+    -fx-base: #cfe8ff;                     /* было #eaf2f8 — теперь заметно голубее */
+    -fx-background: #a9d4f5;                /* фон рабочей области — насыщенный голубой */
+    -fx-control-inner-background: #e6f4ff;
+    -fx-control-inner-background-alt: #d6ecff;
+    -fx-text-base-color: #0a2540;           /* тёмно-синий, контрастный */
+    -fx-text-background-color: #0a2540;
+    -fx-text-inner-color: #0a2540;
+    -fx-accent: #0077d9;                    /* яркий голубой акцент */
+    -fx-default-button: #0077d9;
+    -fx-focus-color: #0077d9;
+    -fx-faint-focus-color: rgba(0, 119, 217, 0.20);
+    -fx-outer-border: #7eb8e8;              /* рамки голубые, не серые */
+    -fx-inner-border: #7eb8e8;
+    -fx-body-color: #e6f4ff;
+
+    /* --- Наши переменные --- */
+    -color-bg: #a9d4f5;
+    -color-surface: #e6f4ff;
+    -color-surface-alt: #d6ecff;
+    -color-hover: #bde0fb;
+    -color-text: #0a2540;
+    -color-text-muted: #3f6b8f;
+    -color-border: #7eb8e8;
+    -color-accent: #0077d9;
+    -color-accent-hover: #0062b3;
+    -color-accent-text: #ffffff;
+    -color-income: #1f8a5b;
+    -color-expense: #c0284a;
+}
