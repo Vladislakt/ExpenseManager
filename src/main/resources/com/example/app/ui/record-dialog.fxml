@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.app.ui.RecordDialogController"
+      spacing="12"
+      minWidth="700">
+
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <Label fx:id="typeLabel" text="Запись" styleClass="section-title"/>
+
+    <GridPane hgap="12" vgap="10">
+        <Label text="Сумма:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="amountField" promptText="0.00"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Дата:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <DatePicker fx:id="datePicker" maxWidth="Infinity"
+                    GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Категория:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="categoryCombo" maxWidth="Infinity"
+                  GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Примечание:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextArea fx:id="noteField" prefRowCount="3" wrapText="true"
+                  GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+
+    <Label fx:id="messageLabel" text="" wrapText="true"/>
+</VBox>
