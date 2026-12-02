@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.app.ui.MainController"
+           styleClass="root-pane">
+
+    <VBox spacing="16" alignment="CENTER" maxWidth="320">
+        <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+        <Label text="Главное меню" styleClass="title"/>
+
+        <Button text="Начать работу" onAction="#onStartWork"
+                maxWidth="Infinity" styleClass="primary"/>
+        <Button text="Параметры"     onAction="#onSettings"
+                maxWidth="Infinity"/>
+        <Button text="О программе"   onAction="#onAbout"
+                maxWidth="Infinity"/>
+        <Button text="Выход"         onAction="#onExit"
+                maxWidth="Infinity" styleClass="danger"/>
+    </VBox>
+</StackPane>
