@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.app.ui.ListViewController"
+            styleClass="list-view">
+
+    <!-- ===================== ФИЛЬТРЫ ===================== -->
+    <top>
+        <VBox spacing="8">
+            <padding><Insets top="16" right="16" bottom="8" left="16"/></padding>
+
+            <Label text="Фильтры" styleClass="section-title"/>
+
+            <FlowPane hgap="8" vgap="8">
+                <!-- Тип -->
+                <VBox spacing="4">
+                    <Label text="Тип"/>
+                    <ComboBox fx:id="typeFilter" prefWidth="180"/>
+                </VBox>
+
+                <!-- Период -->
+                <VBox spacing="4">
+                    <Label text="Дата с"/>
+                    <DatePicker fx:id="dateFromPicker" prefWidth="160"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Дата по"/>
+                    <DatePicker fx:id="dateToPicker" prefWidth="160"/>
+                </VBox>
+
+                <!-- Сумма -->
+                <VBox spacing="4">
+                    <Label text="Сумма от"/>
+                    <TextField fx:id="amountFromField" prefColumnCount="10"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Сумма до"/>
+                    <TextField fx:id="amountToField" prefColumnCount="10"/>
+                </VBox>
+
+                <!-- Кнопки -->
+                <VBox spacing="4">
+                    <Label text=" "/> <!-- выравнивание под полями -->
+                    <HBox spacing="8">
+                        <Button text="Применить" onAction="#onApplyFilters"
+                                styleClass="accent"/>
+                        <Button text="Сбросить" onAction="#onResetFilters"/>
+                    </HBox>
+                </VBox>
+            </FlowPane>
+        </VBox>
+    </top>
+
+    <!-- ===================== ТАБЛИЦА ===================== -->
+    <center>
+        <VBox>
+            <padding><Insets top="0" right="16" bottom="16" left="16"/></padding>
+            <TableView fx:id="recordTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="dateColumn"     text="Дата"        prefWidth="120"/>
+                    <TableColumn fx:id="typeColumn"     text="Тип"         prefWidth="100"/>
+                    <TableColumn fx:id="categoryColumn" text="Категория"   prefWidth="160"/>
+                    <TableColumn fx:id="amountColumn"   text="Сумма"       prefWidth="140"/>
+                    <TableColumn fx:id="noteColumn"     text="Примечание"  prefWidth="300"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.app.ui.WorkSidebarController"
+      styleClass="sidebar"
+      prefWidth="320"
+      spacing="10">
+
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <!-- ===================== ДЕЙСТВИЯ ===================== -->
+    <Label text="Действия" styleClass="section-title"/>
+
+    <Button text="Добавить доход"
+            onAction="#onAddIncome"
+            maxWidth="Infinity"
+            styleClass="accent"/>
+
+    <Button text="Добавить расход"
+            onAction="#onAddExpense"
+            maxWidth="Infinity"
+            styleClass="accent"/>
+
+    <!-- Сюда добавляйте новые кнопки: -->
+    <Button text="Экспорт БД"
+            onAction="#onExportXml"
+            maxWidth="Infinity"/>
+
+    <Button text="Импорт новой БД"
+            onAction="#onImportXml"
+            maxWidth="Infinity"/>
+
+    <Separator/>
+
+    <Button text="Выйти на главную"
+            onAction="#onBackToMain"
+            maxWidth="Infinity"/>
+
+    <!-- Растяжка, чтобы информация прижалась вниз -->
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <Button text="Выбрать отображение"
+            onAction="#onChooseDisplay"
+            maxWidth="Infinity"/>
+
+    <!-- ===================== ИНФОРМАЦИЯ ===================== -->
+    <Label text="Информация" styleClass="section-title"/>
+
+    <GridPane hgap="8" vgap="6">
+        <!-- Текущие данные -->
+        <Label text="Данные:"
+               GridPane.columnIndex="0" GridPane.rowIndex="0"
+               styleClass="info-key"/>
+        <Label fx:id="periodLabel"
+               text="—"
+               GridPane.columnIndex="1" GridPane.rowIndex="0"
+               styleClass="info-value"/>
+
+        <!-- Доход -->
+        <Label text="Общий доход:"
+               GridPane.columnIndex="0" GridPane.rowIndex="1"
+               styleClass="info-key"/>
+        <Label fx:id="incomeTotalLabel"
+               text="0"
+               GridPane.columnIndex="1" GridPane.rowIndex="1"
+               styleClass="info-value info-income"/>
+
+        <!-- Расход -->
+        <Label text="Общий расход:"
+               GridPane.columnIndex="0" GridPane.rowIndex="2"
+               styleClass="info-key"/>
+        <Label fx:id="expenseTotalLabel"
+               text="0"
+               GridPane.columnIndex="1" GridPane.rowIndex="2"
+               styleClass="info-value info-expense"/>
+
+        <!-- Прибыль -->
+        <Label text="Прибыль:"
+               GridPane.columnIndex="0" GridPane.rowIndex="3"
+               styleClass="info-key"/>
+        <Label fx:id="profitLabel"
+               text="0"
+               GridPane.columnIndex="1" GridPane.rowIndex="3"
+               styleClass="info-value info-profit"/>
+
+        <!-- Количество записей -->
+        <Label text="Число записей:"
+               GridPane.columnIndex="0" GridPane.rowIndex="4"
+               styleClass="info-key"/>
+        <Label fx:id="recordsCountLabel"
+               text="0"
+               GridPane.columnIndex="1" GridPane.rowIndex="4"
+               styleClass="info-value"/>
+    </GridPane>
+
+</VBox>
