@@ -507,6 +507,26 @@
 .record-item.income  { -fx-border-color: -color-income; }
 .record-item.expense { -fx-border-color: -color-expense; }
 
+/* Диапазон периода — мягкая заливка */
+.day-in-period {
+    -fx-background-color: -color-accent-soft;   /* нужно добавить переменную */
+}
+.day-in-period:hover {
+    -fx-background-color: -color-hover;
+}
+
+/* Границы периода — более яркая рамка */
+.day-period-from,
+.day-period-to {
+    -fx-border-color: -color-accent;
+    -fx-border-width: 2;
+}
+
+.separator:vertical .line {
+    -fx-border-color: -color-border;
+    -fx-border-width: 0 1 0 0;
+}
+
 /* ---------- Список (вид) ---------- */
 
 .list-view {
