@@ -2,8 +2,6 @@ package com.example.app.ui;
 
 import com.example.app.AppContext;
 import com.example.app.model.Category;
-import com.example.app.model.ExpenseCategory;
-import com.example.app.model.IncomeCategory;
 import com.example.app.model.Record;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -43,9 +41,9 @@ public class RecordDialogController {
 
         categoryCombo.getItems().clear();
         if (type == Record.Type.INCOME) {
-            categoryCombo.getItems().setAll(IncomeCategory.values());
+            categoryCombo.getItems().setAll(Category.byType(Record.Type.INCOME));
         } else {
-            categoryCombo.getItems().setAll(ExpenseCategory.values());
+            categoryCombo.getItems().setAll(Category.byType(Record.Type.EXPENSE));
         }
 
         LocalDate defaultDate = context.getSelectedDate();

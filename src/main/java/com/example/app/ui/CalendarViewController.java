@@ -280,7 +280,7 @@ public class CalendarViewController {
             for (Record r : records) {
                 Label item = new Label(
                         MONEY.format(r.getAmount())
-                                + "  •  " + r.getCategory().getDisplayName()
+                                + "  •  " + r.getCategory().getName()
                                 + (r.getNote() == null || r.getNote().isBlank() ? "" : "  —  " + r.getNote()));
                 item.getStyleClass().addAll("record-item", kind);
                 item.setMaxWidth(Double.MAX_VALUE);

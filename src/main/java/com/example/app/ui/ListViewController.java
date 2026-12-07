@@ -117,7 +117,7 @@ public class ListViewController {
         categoryColumn.setCellFactory(col -> new TableCell<>() {
             @Override protected void updateItem(Category item, boolean empty) {
                 super.updateItem(item, empty);
-                setText(empty || item == null ? "" : item.getDisplayName());
+                setText(empty || item == null ? "" : item.getName());
             }
         });
 
