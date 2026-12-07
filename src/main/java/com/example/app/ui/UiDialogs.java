@@ -11,15 +11,21 @@ public final class UiDialogs {
     private UiDialogs() {}
 
     public static void info(AppContext context, String message) {
-        apply(create(context, Alert.AlertType.INFORMATION, message));
+        Alert alert = create(context, Alert.AlertType.INFORMATION, message);
+        apply(alert);
+        alert.showAndWait();
     }
 
     public static void error(AppContext context, String message) {
-        apply(create(context, Alert.AlertType.ERROR, message));
+        Alert alert = create(context, Alert.AlertType.ERROR, message);
+        apply(alert);
+        alert.showAndWait();
     }
 
     public static void warning(AppContext context, String message) {
-        apply(create(context, Alert.AlertType.WARNING, message));
+        Alert alert = create(context, Alert.AlertType.WARNING, message);
+        apply(alert);
+        alert.showAndWait();
     }
 
     public static boolean confirm(AppContext context, String message) {
