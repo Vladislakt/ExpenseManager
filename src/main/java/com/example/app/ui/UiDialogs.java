@@ -29,9 +29,12 @@ public final class UiDialogs {
     }
 
     public static boolean confirm(AppContext context, String message) {
-        Alert alert = create(context, Alert.AlertType.CONFIRMATION, message);
-        alert.getButtonTypes().setAll(ButtonType.OK, ButtonType.CANCEL);
-        apply(alert);
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, message,
+                ButtonType.OK, ButtonType.CANCEL);
+        alert.setTitle("Подтвердите действие");
+        alert.setHeaderText(null);
+        alert.getDialogPane().getStylesheets().setAll(
+                context.getThemeService().currentStylesheets());
         return alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK;
     }
 
