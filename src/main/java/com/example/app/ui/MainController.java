@@ -1,6 +1,7 @@
 package com.example.app.ui;
 
 import com.example.app.AppContext;
+import com.example.app.AppInfo;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -32,10 +33,10 @@ public class MainController {
     private void onAbout() {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("О программе");
-        alert.setHeaderText("ExpenseManager");
-        alert.setContentText("Менеджер трат.\n" +
-                "Версия 1.0\n" +
-                "© 2026");
+        alert.setHeaderText(AppInfo.getName() + " — версия " + AppInfo.getVersion());
+        alert.setContentText("Учёт личных доходов и расходов.\n© 2026 Vladislakt");
+        alert.getDialogPane().getStylesheets().setAll(
+                context.getThemeService().currentStylesheets());
         alert.showAndWait();
     }
 

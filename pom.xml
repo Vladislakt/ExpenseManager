@@ -69,6 +69,13 @@
     <!-- Имя итогового jar без версии: my-fullscreen-app.jar -->
     <finalName>${project.artifactId}</finalName>
 
+    <resources>
+        <resource>
+            <directory>src/main/resources</directory>
+            <filtering>true</filtering>
+        </resource>
+    </resources>
+
     <plugins>
 
         <!-- 1) Компилятор. Версия 3.13.0+ умеет работать с JDK 23 -->
