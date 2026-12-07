@@ -14,6 +14,7 @@ import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.text.NumberFormat;
+import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
@@ -224,5 +225,32 @@ public class WorkSidebarController {
 
     private void error(String msg) {
         UiDialogs.error(context, msg);
+    }
+
+    public void refreshInfoForPeriod(LocalDate from, LocalDate to) {
+        if (from == null || to == null) return;
+
+        BigDecimal income  = BigDecimal.ZERO;
+        BigDecimal expense = BigDecimal.ZERO;
+        int count = 0;
+
+        for (Record r : context.getRecordService().getAll()) {
+            LocalDate d = r.getDate();
+            if (!d.isBefore(from) && !d.isAfter(to)) {
+                if (r.getType() == Record.Type.INCOME) income  = income.add(r.getAmount());
+                else                                   expense = expense.add(r.getAmount());
+                count++;
+            }
+        }
+
+        periodLabel.setText(formatShort(from) + " –\n" + formatShort(to));
+        incomeTotalLabel.setText(MONEY.format(income));
+        expenseTotalLabel.setText(MONEY.format(expense));
+        profitLabel.setText(MONEY.format(income.subtract(expense)));
+        recordsCountLabel.setText(String.valueOf(count));
+    }
+
+    private static String formatShort(LocalDate d) {
+        return d.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
     }
 }

@@ -5,6 +5,7 @@ import com.example.app.model.Record;
 import com.example.app.service.RecordService;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
@@ -32,6 +33,9 @@ public class CalendarViewController {
     @FXML private GridPane calendarGrid;
     @FXML private VBox selectedDayPanel;
     @FXML private Label selectedDayLabel;
+
+    @FXML private DatePicker periodFromPicker;
+    @FXML private DatePicker periodToPicker;
 
     private AppContext context;
     private WorkSidebarController sidebar;
@@ -63,15 +67,25 @@ public class CalendarViewController {
             else hideDayPanel();
         });
 
+        periodFromPicker.setValue(context.getPeriodFrom());
+        periodToPicker.setValue(context.getPeriodTo());
+
         context.setSelectedDate(LocalDate.now());
         context.setDisplayedMonth(YearMonth.from(LocalDate.now()));
         renderMonth();
     }
 
     public void refreshInfo() {
-        if (sidebar != null) {
+        if (sidebar == null) return;
+
+        if (context.isPeriodActive()) {
+            LocalDate from = context.getEffectivePeriodFrom();
+            LocalDate to   = context.getEffectivePeriodTo();
+            sidebar.refreshInfoForPeriod(from, to);
+        } else {
             sidebar.refreshInfoForMonth(context.getDisplayedMonth());
         }
+
         rebuildGridOnly();
         LocalDate selected = context.getSelectedDate();
         if (selected != null && selectedDayPanel.isVisible()) {
@@ -159,6 +173,16 @@ public class CalendarViewController {
         if (!YearMonth.from(date).equals(month)) cell.getStyleClass().add("day-outside");
         if (date.equals(today))                   cell.getStyleClass().add("day-today");
         if (date.equals(selected))                cell.getStyleClass().add("day-selected");
+
+        if (context.isPeriodActive()) {
+            LocalDate pFrom = context.getEffectivePeriodFrom();
+            LocalDate pTo   = context.getEffectivePeriodTo();
+            if (!date.isBefore(pFrom) && !date.isAfter(pTo)) {
+                cell.getStyleClass().add("day-in-period");
+            }
+            if (date.equals(pFrom)) cell.getStyleClass().add("day-period-from");
+            if (date.equals(pTo))   cell.getStyleClass().add("day-period-to");
+        }
 
         Label dayNumber = new Label(String.valueOf(date.getDayOfMonth()));
         dayNumber.getStyleClass().add("day-number");
@@ -330,5 +354,41 @@ public class CalendarViewController {
         LocalDate today = LocalDate.now();
         context.setDisplayedMonth(YearMonth.from(today));
         context.setSelectedDate(today);
+    }
+
+    @FXML
+    private void onApplyPeriod() {
+        LocalDate from = periodFromPicker.getValue();
+        LocalDate to   = periodToPicker.getValue();
+
+        if (from == null && to == null) {
+            UiDialogs.warning(context, "Укажите хотя бы одну дату периода");
+            return;
+        }
+
+        if (from != null && to != null && from.isAfter(to)) {
+            LocalDate tmp = from; from = to; to = tmp;
+            periodFromPicker.setValue(from);
+            periodToPicker.setValue(to);
+        }
+
+        context.setPeriodFrom(from);
+        context.setPeriodTo(to);
+
+        LocalDate lower = context.getEffectivePeriodFrom();
+        context.setDisplayedMonth(YearMonth.from(lower));
+        context.setSelectedDate(lower);
+
+        rebuildGridOnly();
+        refreshInfo();
+    }
+
+    @FXML
+    private void onResetPeriod() {
+        context.clearPeriod();
+        periodFromPicker.setValue(null);
+        periodToPicker.setValue(null);
+        rebuildGridOnly();
+        refreshInfo();
     }
 }

@@ -25,6 +25,9 @@ public class AppContext {
             new SimpleObjectProperty<>(YearMonth.now());
     private final ObjectProperty<LocalDate> selectedDate =
             new SimpleObjectProperty<>(null);
+    private final ObjectProperty<LocalDate> periodFrom = new SimpleObjectProperty<>(null);
+    private final ObjectProperty<LocalDate> periodTo = new SimpleObjectProperty<>(null);
+
 
     public void init() {
         settingsService = new SettingsService(new File("app.properties"));
@@ -56,6 +59,43 @@ public class AppContext {
     public ObjectProperty<LocalDate> selectedDateProperty() { return selectedDate; }
     public LocalDate getSelectedDate() { return selectedDate.get(); }
     public void setSelectedDate(LocalDate d) { selectedDate.set(d); }
+
+    public ObjectProperty<LocalDate> periodFromProperty() { return periodFrom; }
+    public LocalDate getPeriodFrom() { return periodFrom.get(); }
+    public void setPeriodFrom(LocalDate d) { periodFrom.set(d); }
+
+    public ObjectProperty<LocalDate> periodToProperty() { return periodTo; }
+    public LocalDate getPeriodTo() { return periodTo.get(); }
+    public void setPeriodTo(LocalDate d) { periodTo.set(d); }
+
+    public boolean isPeriodActive() {
+        return periodFrom.get() != null || periodTo.get() != null;
+    }
+
+    public LocalDate getEffectivePeriodFrom() {
+        LocalDate a = periodFrom.get();
+        LocalDate b = periodTo.get();
+        if (a == null && b == null) return null;
+        LocalDate today = LocalDate.now();
+        if (a == null) a = today;
+        if (b == null) b = today;
+        return a.isBefore(b) ? a : b;
+    }
+
+    public LocalDate getEffectivePeriodTo() {
+        LocalDate a = periodFrom.get();
+        LocalDate b = periodTo.get();
+        if (a == null && b == null) return null;
+        LocalDate today = LocalDate.now();
+        if (a == null) a = today;
+        if (b == null) b = today;
+        return a.isAfter(b) ? a : b;
+    }
+
+    public void clearPeriod() {
+        periodFrom.set(null);
+        periodTo.set(null);
+    }
 
     public Object createController(Class<?> c) {
         try {
