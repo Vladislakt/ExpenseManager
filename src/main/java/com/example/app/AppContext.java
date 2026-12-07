@@ -19,6 +19,7 @@ public class AppContext {
     private NavigationService navigationService;
     private FormatService formatService;
     private FontService fontService;
+    private CategoryService categoryService;
 
     // Общее состояние UI рабочего экрана
     private final ObjectProperty<YearMonth> displayedMonth =
@@ -34,13 +35,15 @@ public class AppContext {
         themeService = new ThemeService(settingsService);
         formatService = new FormatService(settingsService);
         fontService = new FontService(settingsService);
+        categoryService = new CategoryService(settingsService);
+        categoryService.loadCustom();
 
-        RecordRepository repository = new SqliteRecordRepository("expenses.db");
+        RecordRepository repository = new SqliteRecordRepository("expenses.db", categoryService);
         repository.init();
         recordService = new RecordService(repository);
         recordService.load();
 
-        xmlBackupService = new XmlBackupService(repository, recordService);
+        xmlBackupService = new XmlBackupService(repository, recordService, categoryService);
         navigationService = new NavigationService(this);
     }
 
@@ -51,6 +54,7 @@ public class AppContext {
     public NavigationService getNavigationService() { return navigationService; }
     public FormatService getFormatService() { return formatService; }
     public FontService getFontService() { return fontService; }
+    public CategoryService getCategoryService() { return categoryService; }
 
     public ObjectProperty<YearMonth> displayedMonthProperty() { return displayedMonth; }
     public YearMonth getDisplayedMonth() { return displayedMonth.get(); }
