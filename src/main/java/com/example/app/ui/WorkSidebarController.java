@@ -2,6 +2,7 @@ package com.example.app.ui;
 
 import com.example.app.AppContext;
 import com.example.app.model.Record;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Alert;
@@ -159,25 +160,34 @@ public class WorkSidebarController {
     @FXML
     private void onImportXml() {
         FileChooser fc = new FileChooser();
-        fc.setTitle("Импорт записей из XML");
         fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("XML", "*.xml"));
         File file = fc.showOpenDialog(null);
         if (file == null) return;
 
-//        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
-//                "Все текущие записи будут удалены и заменены данными из файла. Продолжить?",
-//                ButtonType.OK, ButtonType.CANCEL);
-//        confirm.setHeaderText(null);
-//        if (confirm.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) return;
         if (!UiDialogs.confirm(context,
                 "Все текущие записи будут удалены и заменены данными из файла. Продолжить?")) return;
 
         try {
-            context.getXmlBackupService().importFromXml(file);
-            info("Импорт завершён: " + file.getName());
+            context.getXmlBackupService().importFromXml(file, unknown -> {
+                javafx.scene.control.TextInputDialog input =
+                        new javafx.scene.control.TextInputDialog(unknown.originalId());
+                input.setTitle("Неизвестная категория");
+                input.setHeaderText("Категория \"" + unknown.originalId()
+                        + "\" не найдена. Введите название для новой категории:");
+                input.getDialogPane().getStylesheets().setAll(
+                        context.getThemeService().currentStylesheets());
+                var name = input.showAndWait();
+                if (name.isEmpty() || name.get().isBlank()) return null;   // fallback
+                try {
+                    return context.getCategoryService().create(name.get().trim(), unknown.type());
+                } catch (IllegalArgumentException e) {
+                    return null;   // fallback
+                }
+            });
+            UiDialogs.info(context, "Импорт завершён: " + file.getName());
             refreshCurrent();
         } catch (Exception e) {
-            error("Ошибка импорта: " + e.getMessage());
+            UiDialogs.error(context, "Ошибка импорта: " + e.getMessage());
         }
     }
 
@@ -252,5 +262,10 @@ public class WorkSidebarController {
 
     private static String formatShort(LocalDate d) {
         return d.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+    }
+
+    @FXML
+    private void onCategoriesSettings() {
+        CategoriesDialogController.open(context);
     }
 }
