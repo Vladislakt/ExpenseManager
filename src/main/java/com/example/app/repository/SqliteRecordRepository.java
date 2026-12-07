@@ -2,6 +2,7 @@ package com.example.app.repository;
 
 import com.example.app.model.Category;
 import com.example.app.model.Record;
+import com.example.app.service.CategoryService;
 
 import java.math.BigDecimal;
 import java.sql.*;
@@ -14,9 +15,12 @@ import java.util.Optional;
 public class SqliteRecordRepository implements RecordRepository {
 
     private final String url;
+    private final CategoryService categoryService;
 
-    public SqliteRecordRepository(String dbPath) {
+    public SqliteRecordRepository(String dbPath, CategoryService categoryService) {
         this.url = "jdbc:sqlite:" + dbPath;
+        this.categoryService = categoryService;
+
     }
 
     private Connection connect() throws SQLException {
@@ -83,7 +87,7 @@ public class SqliteRecordRepository implements RecordRepository {
         ps.setString(1, r.getType().name());          // EXPENSE / INCOME
         ps.setString(2, r.getAmount().toPlainString());
         ps.setString(3, r.getDate().toString());      // ISO: 2026-12-01
-        ps.setString(4, r.getCategory().name());      // FOOD / SALARY
+        ps.setString(4, r.getCategory().getId());
         ps.setString(5, r.getNote());
         if (withId) ps.setLong(6, r.getId());
     }
@@ -135,7 +139,13 @@ public class SqliteRecordRepository implements RecordRepository {
         Record.Type type = Record.Type.valueOf(rs.getString("type"));
         BigDecimal amount = new BigDecimal(rs.getString("amount"));
         LocalDate date = LocalDate.parse(rs.getString("date"));
-        Category category = Category.fromName(type, rs.getString("category"));
+        String catId = rs.getString("category");
+        Category category = categoryService.findById(catId);
+        if (category == null) {
+            System.err.println("[WARN] Неизвестная категория '" + catId
+                    + "' в записи id=" + id + ", заменена на «Прочее»");
+            category = categoryService.fallback(type);
+        }
         String note = rs.getString("note");
         Record r = new Record(type, amount, date, category, note);
         r.setId(id);

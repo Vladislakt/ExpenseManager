@@ -22,10 +22,12 @@ public class XmlBackupService {
 
     private final RecordRepository repository;
     private final RecordService recordService;
+    private final CategoryService categoryService;
 
-    public XmlBackupService(RecordRepository repository, RecordService recordService) {
+    public XmlBackupService(RecordRepository repository, RecordService recordService, CategoryService categoryService) {
         this.repository = repository;
         this.recordService = recordService;
+        this.categoryService = categoryService;
     }
 
     /** Экспорт всех записей из БД в XML. */
@@ -43,7 +45,7 @@ public class XmlBackupService {
                 addChild(doc, rec, "type", r.getType().name());
                 addChild(doc, rec, "amount", r.getAmount().toPlainString());
                 addChild(doc, rec, "date", r.getDate().toString());
-                addChild(doc, rec, "category", r.getCategory().name());
+                addChild(doc, rec, "category", r.getCategory().getId());
                 addChild(doc, rec, "note", r.getNote());
                 root.appendChild(rec);
             }
@@ -61,7 +63,7 @@ public class XmlBackupService {
     }
 
     /** Импорт: удалить все записи в БД и загрузить из XML. */
-    public void importFromXml(File file) {
+    public void importFromXml(File file, java.util.function.Function<UnknownCategory, Category> onUnknownCategory) {
         try {
             DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
             DocumentBuilder db = dbf.newDocumentBuilder();
@@ -78,8 +80,15 @@ public class XmlBackupService {
                 Record.Type type = Record.Type.valueOf(text(rec, "type"));
                 BigDecimal amount = new BigDecimal(text(rec, "amount"));
                 LocalDate date = LocalDate.parse(text(rec, "date"));
-                Category category = Category.fromName(type, text(rec, "category"));
+                String catId = text(rec, "category");
                 String note = text(rec, "note");
+
+                Category category = categoryService.findById(catId);
+                if (category == null) {
+                    UnknownCategory unknown = new UnknownCategory(catId, type);
+                    Category created = onUnknownCategory.apply(unknown);
+                    category = created != null ? created : categoryService.fallback(type);
+                }
 
                 Record r = new Record(type, amount, date, category, note);
                 repository.save(r);
@@ -91,6 +100,8 @@ public class XmlBackupService {
             throw new IllegalStateException("Ошибка импорта из XML: " + e.getMessage(), e);
         }
     }
+
+    public record UnknownCategory(String originalId, Record.Type type) {}
 
     private void addChild(Document doc, Element parent, String name, String value) {
         Element el = doc.createElement(name);
