@@ -12,6 +12,8 @@
 <?import javafx.scene.layout.VBox?>
 
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.DatePicker?>
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.example.app.ui.CalendarViewController"
@@ -25,9 +27,16 @@
                 <Label text="Поиск даты:"/>
                 <TextField fx:id="dateSearchField" promptText="дд.мм.гггг" prefColumnCount="12"/>
                 <Button text="Найти" onAction="#onSearchDate"/>
+                <Separator orientation="VERTICAL" prefHeight="24"/>
                 <Button text="Сегодня" onAction="#onToday"/>
-                <Region HBox.hgrow="ALWAYS"/>
+                <Separator orientation="VERTICAL" prefHeight="24"/>
+                <Label text="Период:"/>
+                <DatePicker fx:id="periodFromPicker" promptText="с" prefWidth="140"/>
+                <DatePicker fx:id="periodToPicker"   promptText="по" prefWidth="140"/>
+                <Button text="Выбрать" onAction="#onApplyPeriod"/>
+                <Button text="Сброс"   onAction="#onResetPeriod"/>
 
+                <Region HBox.hgrow="ALWAYS"/>
                 <Label fx:id="yearLabel" text="—" styleClass="year-label"/>
             </HBox>
 
