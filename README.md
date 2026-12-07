@@ -1,4 +1,4 @@
-# ExpenseManager v1.1.1
+# ExpenseManager [v1.1.1](https://github.com/Vladislakt/ExpenseManager/releases)
 
 ## Автор
 
