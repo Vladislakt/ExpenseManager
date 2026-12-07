@@ -591,3 +591,20 @@
     -fx-text-fill: -color-accent-text;
     -fx-border-color: transparent;
 }
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4 8;
+    -fx-font-size: 1.1em;
+    -fx-cursor: hand;
+}
+.icon-button:hover {
+    -fx-background-color: -color-hover;
+}
+.icon-button.danger-icon {
+    -fx-text-fill: -color-expense;
+}
+.icon-button:disabled {
+    -fx-opacity: 0.3;
+}
