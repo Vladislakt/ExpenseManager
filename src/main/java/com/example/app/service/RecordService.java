@@ -1,5 +1,6 @@
 package com.example.app.service;
 
+import com.example.app.model.Category;
 import com.example.app.model.Record;
 import com.example.app.repository.RecordRepository;
 import javafx.collections.FXCollections;
@@ -81,5 +82,19 @@ public class RecordService {
         if (r.getCategory().getType() != r.getType()) {
             throw new IllegalArgumentException("Категория не соответствует типу");
         }
+    }
+
+    public void reassignCategory(Category from, Category to) {
+        if (from == null || to == null || from == to) return;
+        for (Record r : records) {
+            if (r.getCategory() == from) {
+                r.setCategory(to);
+                repository.save(r);
+            }
+        }
+    }
+
+    public long countByCategory(Category category) {
+        return records.stream().filter(r -> r.getCategory() == category).count();
     }
 }
