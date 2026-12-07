@@ -31,6 +31,11 @@
             styleClass="accent"/>
 
     <!-- Сюда добавляйте новые кнопки: -->
+
+    <Button text="Настройка категорий"
+            onAction="#onCategoriesSettings"
+            maxWidth="Infinity"/>
+
     <Button text="Экспорт БД"
             onAction="#onExportXml"
             maxWidth="Infinity"/>
