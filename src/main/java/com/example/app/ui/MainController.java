@@ -21,6 +21,7 @@ public class MainController {
 
     @FXML
     private void onStartWork() {
+        context.clearPeriod();
         context.getNavigationService().showWork();
     }
 
