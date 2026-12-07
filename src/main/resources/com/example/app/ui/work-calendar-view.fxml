@@ -25,7 +25,7 @@
                 <Label text="Поиск даты:"/>
                 <TextField fx:id="dateSearchField" promptText="дд.мм.гггг" prefColumnCount="12"/>
                 <Button text="Найти" onAction="#onSearchDate"/>
-
+                <Button text="Сегодня" onAction="#onToday"/>
                 <Region HBox.hgrow="ALWAYS"/>
 
                 <Label fx:id="yearLabel" text="—" styleClass="year-label"/>

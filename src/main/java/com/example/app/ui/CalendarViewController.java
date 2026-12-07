@@ -324,4 +324,11 @@ public class CalendarViewController {
         if (s == null || s.isEmpty()) return s;
         return Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
+
+    @FXML
+    private void onToday() {
+        LocalDate today = LocalDate.now();
+        context.setDisplayedMonth(YearMonth.from(today));
+        context.setSelectedDate(today);
+    }
 }
