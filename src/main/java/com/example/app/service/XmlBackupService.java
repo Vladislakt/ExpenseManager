@@ -48,7 +48,7 @@ public class XmlBackupService {
                 addChild(doc, catEl, "id", c.getId());
                 addChild(doc, catEl, "name", c.getName());
                 addChild(doc, catEl, "type", c.getType().name());
-                addChild(doc, catEl, "builtin", "false");
+                addChild(doc, catEl, "builtin", String.valueOf(c.isBuiltin()));
                 categoriesEl.appendChild(catEl);
             }
 
@@ -62,7 +62,7 @@ public class XmlBackupService {
                 addChild(doc, rec, "date", r.getDate().toString());
                 addChild(doc, rec, "category", r.getCategory().getId());
                 addChild(doc, rec, "note", r.getNote());
-                root.appendChild(rec);
+                recordsEl.appendChild(rec);
             }
 
             TransformerFactory tf = TransformerFactory.newInstance();
