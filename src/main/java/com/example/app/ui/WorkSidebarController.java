@@ -1,6 +1,7 @@
 package com.example.app.ui;
 
 import com.example.app.AppContext;
+import com.example.app.model.Category;
 import com.example.app.model.Record;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -18,6 +19,7 @@ import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Locale;
 
 public class WorkSidebarController {
@@ -160,6 +162,7 @@ public class WorkSidebarController {
     @FXML
     private void onImportXml() {
         FileChooser fc = new FileChooser();
+        fc.setTitle("Импорт записей из XML");
         fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("XML", "*.xml"));
         File file = fc.showOpenDialog(null);
         if (file == null) return;
@@ -169,23 +172,15 @@ public class WorkSidebarController {
 
         try {
             context.getXmlBackupService().importFromXml(file, unknown -> {
-                javafx.scene.control.TextInputDialog input =
-                        new javafx.scene.control.TextInputDialog(unknown.originalId());
-                input.setTitle("Неизвестная категория");
-                input.setHeaderText("Категория \"" + unknown.originalId()
-                        + "\" не найдена. Введите название для новой категории:");
-                input.getDialogPane().getStylesheets().setAll(
-                        context.getThemeService().currentStylesheets());
-                var name = input.showAndWait();
-                if (name.isEmpty() || name.get().isBlank()) return null;   // fallback
-                try {
-                    return context.getCategoryService().create(name.get().trim(), unknown.type());
-                } catch (IllegalArgumentException e) {
-                    return null;   // fallback
-                }
+                List<Category> existing = unknown.name() != null
+                        ? Category.byType(unknown.type()).stream()
+                        .filter(c -> c.getName().equalsIgnoreCase(unknown.name()))
+                        .toList()
+                        : List.of();
+                return CategoryImportDialogController.open(unknown, existing, context);
             });
             UiDialogs.info(context, "Импорт завершён: " + file.getName());
-            refreshCurrent();
+            if (workController != null) workController.refreshCurrentViewInfo();
         } catch (Exception e) {
             UiDialogs.error(context, "Ошибка импорта: " + e.getMessage());
         }

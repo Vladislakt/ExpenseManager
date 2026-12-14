@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.app.ui.CategoryImportDialogController"
+      spacing="10"
+      prefWidth="520"
+      prefHeight="400">
+
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <Label fx:id="titleLabel" styleClass="section-title" wrapText="true"/>
+
+    <Label fx:id="existingHint" text="Найдены категории с таким названием:" wrapText="true"/>
+    <ListView fx:id="existingList" VBox.vgrow="ALWAYS" prefHeight="160"/>
+
+    <Label fx:id="newHint" text="Или создайте новую категорию с названием:" wrapText="true"/>
+    <TextField fx:id="nameField" maxWidth="Infinity"/>
+</VBox>
