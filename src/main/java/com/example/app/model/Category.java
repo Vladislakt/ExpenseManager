@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Category {
+    public static final int MAX_NAME_LENGTH = 30;
 
     private final String id;                // "FOOD", "custom_1720000000"
     private final StringProperty name;
