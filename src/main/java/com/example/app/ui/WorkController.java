@@ -29,6 +29,7 @@ public class WorkController {
 
     @FXML
     public void initialize() {
+        context.setCurrentWorkController(this);
         sidebarController.init(context);
         sidebarController.setWorkController(this);
 

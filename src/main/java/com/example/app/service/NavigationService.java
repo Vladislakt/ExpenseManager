@@ -3,6 +3,7 @@ package com.example.app.service;
 import com.example.app.AppContext;
 import com.example.app.ui.CalendarViewController;
 import com.example.app.ui.ListViewController;
+import com.example.app.ui.WorkController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -63,10 +64,7 @@ public class NavigationService {
     }
 
     public void refreshCurrentView() {
-        if (currentViewController instanceof CalendarViewController cv) cv.refreshInfo();
-        else if (currentViewController instanceof ListViewController lv) {
-            lv.refreshInfo();
-            lv.refreshTable();
-        }
+        WorkController wc = context.getCurrentWorkController();
+        if (wc != null) wc.refreshCurrentViewInfo();
     }
 }

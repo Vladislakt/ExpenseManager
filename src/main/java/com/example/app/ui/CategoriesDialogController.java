@@ -116,5 +116,6 @@ public class CategoriesDialogController {
         context.getRecordService().reassignCategory(c, fallback);
         context.getCategoryService().delete(c);
         refresh();
+        context.getNavigationService().refreshCurrentView();
     }
 }

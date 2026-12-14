@@ -3,6 +3,7 @@ package com.example.app;
 import com.example.app.repository.RecordRepository;
 import com.example.app.repository.SqliteRecordRepository;
 import com.example.app.service.*;
+import com.example.app.ui.WorkController;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 
@@ -20,6 +21,9 @@ public class AppContext {
     private FormatService formatService;
     private FontService fontService;
     private CategoryService categoryService;
+
+    private WorkController currentWorkController;
+
 
     // Общее состояние UI рабочего экрана
     private final ObjectProperty<YearMonth> displayedMonth =
@@ -55,6 +59,9 @@ public class AppContext {
     public FormatService getFormatService() { return formatService; }
     public FontService getFontService() { return fontService; }
     public CategoryService getCategoryService() { return categoryService; }
+
+    public void setCurrentWorkController(WorkController c) { this.currentWorkController = c; }
+    public WorkController getCurrentWorkController() { return currentWorkController; }
 
     public ObjectProperty<YearMonth> displayedMonthProperty() { return displayedMonth; }
     public YearMonth getDisplayedMonth() { return displayedMonth.get(); }
