@@ -608,3 +608,8 @@
 .icon-button:disabled {
     -fx-opacity: 0.3;
 }
+
+.table-placeholder {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-size: 1em;
+}

@@ -6,12 +6,7 @@ import com.example.app.model.Record;
 import com.example.app.service.RecordService;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TableCell;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.MouseButton;
 
 import java.math.BigDecimal;
@@ -68,6 +63,10 @@ public class ListViewController {
         this.context = context;
         this.sidebar = sidebar;
         this.service = context.getRecordService();
+
+        Label placeholder = new Label("Записей нет");
+        placeholder.getStyleClass().add("table-placeholder");
+        recordTable.setPlaceholder(placeholder);
 
         // Фильтр типа
         typeFilter.getItems().setAll(TypeFilter.values());

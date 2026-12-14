@@ -6,10 +6,13 @@ import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 
+import java.util.Locale;
+
 public class MainApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        Locale.setDefault(Locale.forLanguageTag("ru-RU"));
         AppContext context = new AppContext();
         context.init();
 

@@ -2,11 +2,17 @@ package com.example.app.ui;
 
 import com.example.app.AppContext;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 
 import java.util.Optional;
 
 public final class UiDialogs {
+
+    public static final ButtonType OK     = new ButtonType("ОК", ButtonBar.ButtonData.OK_DONE);
+    public static final ButtonType CANCEL = new ButtonType("Отмена", ButtonBar.ButtonData.CANCEL_CLOSE);
+    public static final ButtonType YES    = new ButtonType("Да", ButtonBar.ButtonData.YES);
+    public static final ButtonType NO     = new ButtonType("Нет", ButtonBar.ButtonData.NO);
 
     private UiDialogs() {}
 
@@ -29,17 +35,17 @@ public final class UiDialogs {
     }
 
     public static boolean confirm(AppContext context, String message) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, message,
-                ButtonType.OK, ButtonType.CANCEL);
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, message, OK, CANCEL);
         alert.setTitle("Подтвердите действие");
         alert.setHeaderText(null);
         alert.getDialogPane().getStylesheets().setAll(
                 context.getThemeService().currentStylesheets());
-        return alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK;
+        return alert.showAndWait().orElse(CANCEL) == OK;
     }
 
     private static Alert create(AppContext context, Alert.AlertType type, String message) {
-        Alert alert = new Alert(type, message, ButtonType.OK);
+        Alert alert = new Alert(type, message, OK);
+        alert.setHeaderText(null);
         alert.setTitle(switch (type) {
             case CONFIRMATION -> "Подтвердите действие";
             case ERROR        -> "Ошибка";
@@ -47,7 +53,8 @@ public final class UiDialogs {
             case INFORMATION  -> "Информация";
             case NONE         -> "";
         });
-        alert.setHeaderText(null);
+        alert.getDialogPane().getStylesheets().setAll(
+                context.getThemeService().currentStylesheets());
         return alert;
     }
 

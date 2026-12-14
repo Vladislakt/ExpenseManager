@@ -5,12 +5,7 @@ import com.example.app.model.Category;
 import com.example.app.model.Record;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Dialog;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListCell;
-import javafx.scene.control.ListView;
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -39,7 +34,8 @@ public class CategoriesDialogController {
 
         dialog.getDialogPane().getStylesheets().setAll(
                 context.getThemeService().currentStylesheets());
-        dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+        dialog.getDialogPane().getButtonTypes().add(
+                new ButtonType("Закрыть", ButtonBar.ButtonData.CANCEL_CLOSE));
 
         CategoriesDialogController c = loader.getController();
         c.init(context, dialog);
