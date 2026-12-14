@@ -37,8 +37,23 @@ public class XmlBackupService {
             DocumentBuilder db = dbf.newDocumentBuilder();
             Document doc = db.newDocument();
 
-            Element root = doc.createElement("records");
+            Element root = doc.createElement("backup");
             doc.appendChild(root);
+
+            Element categoriesEl = doc.createElement("categories");
+            root.appendChild(categoriesEl);
+            for (Category c : Category.all()) {
+                if (c.isBuiltin()) continue;
+                Element catEl = doc.createElement("category");
+                addChild(doc, catEl, "id", c.getId());
+                addChild(doc, catEl, "name", c.getName());
+                addChild(doc, catEl, "type", c.getType().name());
+                addChild(doc, catEl, "builtin", "false");
+                categoriesEl.appendChild(catEl);
+            }
+
+            Element recordsEl = doc.createElement("records");
+            root.appendChild(recordsEl);
 
             for (Record r : repository.findAll()) {
                 Element rec = doc.createElement("record");
