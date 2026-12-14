@@ -101,6 +101,7 @@ public class CategoriesDialogController {
             HBox row = new HBox(8, name, editBtn, deleteBtn);
             row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
             setGraphic(row);
+            context.getNavigationService().refreshCurrentView();
         }
     }
 
