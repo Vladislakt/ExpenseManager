@@ -6,15 +6,12 @@ import com.example.app.model.Record;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Dialog;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 import java.io.IOException;
 
 public class CategoryCardController {
+    private static final int MAX_CATEGORY_NAME_LENGTH = 25;
 
     @FXML private Label titleLabel;
     @FXML private TextField nameField;
@@ -57,6 +54,12 @@ public class CategoryCardController {
         titleLabel.setText(category == null ? "Новая категория" : "Редактирование");
         if (category != null) nameField.setText(category.getName());
         nameField.requestFocus();
+        nameField.setTextFormatter(new TextFormatter<String>(change -> {
+            String newText = change.getControlNewText();
+            if (newText.length() > MAX_CATEGORY_NAME_LENGTH) return null;
+            if (newText.contains("\n") || newText.contains("\r")) return null;
+            return change;
+        }));
 
         ButtonType saveBtn = new ButtonType("Сохранить", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancelBtn = new ButtonType("Отмена", ButtonBar.ButtonData.CANCEL_CLOSE);
